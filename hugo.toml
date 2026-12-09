@@ -25,8 +25,9 @@ enableRobotsTXT = true
   allowSamples = true
   # One switch for the tools and skills features: the "Tools & Skills" link and page, the
   # /tools/ and /skills/ index pages, and the filters on the Projects and Case studies lists.
-  # When off, those pages send a visitor to Projects, the filters are not shown, and only the
-  # chips remain: on projects they link to the page for that tag, on case studies they are plain labels.
+  # When off, those pages send a visitor to Projects and the filter rows are not shown, but the
+  # chips still work: a project's chips filter the Projects list (with the switch on, they open
+  # the page for that tag), and a case study's chips always filter the Case studies list.
   showToolsAndSkills = false
   [params.profiles]
     linkedin = 'https://www.linkedin.com/in/davidgriesel'
