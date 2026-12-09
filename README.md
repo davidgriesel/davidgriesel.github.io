@@ -6,6 +6,8 @@ Nothing on the site loads from another server, and the site sets no cookies and 
 
 ## Preview and build
 
+On a Mac, double-click **`Preview site.command`** in Finder: Terminal opens, starts `./preview.sh` and opens the site in the browser at http://localhost:1313. If the preview is already running, it only opens the browser. The preview reloads by itself when a file changes. Close the Terminal window, or press Ctrl+C in it, to stop it.
+
 ```bash
 ./preview.sh            # preview at http://localhost:1313, including drafts, with the legal notice details from .env
 hugo server -D          # the same preview without the details: the legal notice shows placeholders
