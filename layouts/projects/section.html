@@ -1,4 +1,7 @@
 {{ define "main" }}
+{{ if partial "is-off.html" . }}
+{{ partial "switched-off.html" . }}
+{{ else }}
 <div class="wrap page-head">
   <h1>{{ .Title }}</h1>
   {{ .Content }}
@@ -8,4 +11,5 @@
   <h2 class="visually-hidden">{{ i18n "allProjects" }}</h2>
   {{ partial "card-list.html" .Pages.ByDate.Reverse }}
 </div>
+{{ end }}
 {{ end }}

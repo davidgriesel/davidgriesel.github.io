@@ -1,4 +1,7 @@
 {{ define "main" }}
+{{ if partial "is-off.html" . }}
+{{ partial "switched-off.html" . }}
+{{ else }}
 {{ $tax := .Data.Plural }}
 {{ $n := partial "tagname.html" (dict "taxonomy" $tax "key" .Data.Term) }}
 <div class="wrap page-head">
@@ -10,4 +13,5 @@
   <h2 class="visually-hidden">{{ i18n "projectsOnTag" }}</h2>
   {{ partial "card-list.html" .Pages.ByDate.Reverse }}
 </div>
+{{ end }}
 {{ end }}

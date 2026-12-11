@@ -1,6 +1,6 @@
 {{ define "main" }}
-{{ if not site.Params.showToolsAndSkills }}
-<div class="wrap prose page-body"><p>{{ i18n "pageSwitchedOff" }} <a href="{{ "/projects/" | relLangURL }}">{{ i18n "navProjects" }}</a></p></div>
+{{ if partial "is-off.html" . }}
+{{ partial "switched-off.html" . }}
 {{ else }}
 {{ $tax := .Data.Plural }}
 <div class="wrap">

@@ -1,16 +1,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{{ $title := site.Title }}{{ if not .IsHome }}{{ $title = printf "%s · %s" .Title site.Title }}{{ end }}
+{{ $off := partial "is-off.html" . }}
+{{ $title := site.Title }}{{ if not (or .IsHome $off) }}{{ $title = printf "%s · %s" .Title site.Title }}{{ end }}
 <title>{{ $title }}</title>
-{{ $desc := .Params.description | default .Params.hook | default site.Params.description }}
+{{ $desc := .Params.description | default .Params.hook | default site.Params.description }}{{ if $off }}{{ $desc = site.Params.description }}{{ end }}
 <meta name="description" content="{{ $desc | plainify | truncate 160 }}">
 <link rel="canonical" href="{{ .Permalink }}">
 <link rel="icon" href="{{ "/favicon.ico" | relURL }}" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ "/favicon-32.png" | relURL }}">
 <link rel="icon" type="image/png" sizes="192x192" href="{{ "/icon-192.png" | relURL }}">
 <link rel="apple-touch-icon" href="{{ "/apple-touch-icon.png" | relURL }}">
-{{ if .Params.sample }}<meta name="robots" content="noindex">{{ end }}
-{{ if and (not site.Params.showToolsAndSkills) (or (eq .Layout "toolsskills") (eq .Kind "taxonomy")) }}<meta http-equiv="refresh" content="0; url={{ "/projects/" | relLangURL }}"><meta name="robots" content="noindex">{{ end }}
+{{ if or .Params.sample $off }}<meta name="robots" content="noindex">{{ end }}
+{{ if $off }}<meta http-equiv="refresh" content="0; url={{ cond site.Params.showProjectsAndCaseStudies "/projects/" "/" | relLangURL }}">{{ end }}
 <link rel="preload" href="{{ "/fonts/playfair-display-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ "/fonts/source-serif-4-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{ with resources.Get "css/main.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}

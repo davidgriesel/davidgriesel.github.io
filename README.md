@@ -65,6 +65,17 @@ images:                            # optional, as for a project
 
 The build stops if the project does not exist. The project's card gets a "Case study" badge.
 
+## The projects and case studies switch
+
+`showProjectsAndCaseStudies` in `hugo.toml` (under `[params]`) switches the projects and case studies on or off, for a time when there is nothing to show yet. Off:
+
+- the header has no Projects or Case studies link, and its remaining links move to the right, above the profile links;
+- the home page shows the "Work so far" band, with the profile links, in place of the project bands and the featured case studies;
+- the about page lists no tools or skills;
+- every project, case study and tag page shows a short notice and sends a visitor to the home page; these pages are kept out of search engines and the sitemap, and their images are not copied into the site.
+
+The content rules still run on every entry, so an entry that breaks one stops the build either way. `showToolsAndSkills` needs this switch on, because its pages list projects: the build stops if it is on while this one is off. The tests run with the switch on, whatever its setting, and check the switched-off site separately. The local preview (`./preview.sh`, or `Preview site.command`) also shows the projects and case studies, so they can be worked on; to see the site as it is live, start it with `HUGO_PARAMS_SHOWPROJECTSANDCASESTUDIES=false ./preview.sh`.
+
 ## The tools and skills switch
 
 `showToolsAndSkills` in `hugo.toml` (under `[params]`) is one switch for the tools and skills features. On, the header has a "Tools & Skills" link to `/tools-and-skills/`, the Projects and Case studies lists have filter chips, and `/tools/` and `/skills/` list the names. Off, none of those are shown: the three list pages send a visitor to Projects, and the cards keep only their chips. Project chips still link to the page for that tag, and case-study chips are plain labels. Every tag has its own page either way. A case study takes its tools and skills from its project.
@@ -109,12 +120,12 @@ The provider's name, address, email and telephone number are not stored in the r
 
 ## Sample content and the tests
 
-`content/projects/project-*` and `content/case-studies/case-study-*` are samples for testing the navigation and the pages. They are labelled "Sample", kept out of search engines and the sitemap, and marked `sample: true`. Before launch, delete them and set `allowSamples = false` in `hugo.toml`; the build then stops if any sample remains.
+`content/projects/project-*` and `content/case-studies/case-study-*` are samples for testing the navigation and the pages. They are labelled "Sample", kept out of search engines and the sitemap, and marked `sample: true`. Before launch, delete them and set `allowSamples = false` in `hugo.toml`; the build then stops if any sample remains. Once real entries are in place, set `showProjectsAndCaseStudies = true`.
 
 `tests/fixtures/content/` holds draft entries and case studies that exercise every field. The tests copy them into a throwaway copy of the site, so they are not part of the site and survive the removal of the samples.
 
 ## Sitemap, robots file and icons
 
-- **`/sitemap.xml`** is built from `layouts/sitemap.xml`. It lists the pages a visitor can use, and leaves out pages marked `sitemap: disable` in their front matter (the samples) and, while `showToolsAndSkills` is false, the tool and skill pages.
+- **`/sitemap.xml`** is built from `layouts/sitemap.xml`. It lists the pages a visitor can use, and leaves out pages marked `sitemap: disable` in their front matter (the samples), every project, case study and tag page while `showProjectsAndCaseStudies` is false, and, while `showToolsAndSkills` is false, the tool and skill pages.
 - **`/robots.txt`** is built from `layouts/robots.txt` and names the sitemap.
 - **Icons:** `static/favicon.ico`, `favicon-32.png`, `icon-192.png` and `apple-touch-icon.png` are a "DG" monogram. To change it, render a new image at 512 px, reduce it to those sizes, and replace the files; a browser may keep showing an old icon for a while from its own cache.

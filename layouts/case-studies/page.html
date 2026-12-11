@@ -4,6 +4,9 @@
 {{ if not $entry }}{{ errorf "Case study %q names the project %q, which does not exist (or is a draft in a production build)." .File.Path $slug }}{{ end }}
 {{ $p := . }}
 {{ range .Params.images | default (slice) }}{{ if not .alt }}{{ errorf "Case study %q: image %q has no alt text." $p.File.Path .file }}{{ end }}{{ if not ($p.Resources.GetMatch .file) }}{{ errorf "Case study %q: image %q is not in its folder." $p.File.Path .file }}{{ end }}{{ end }}
+{{ if partial "is-off.html" . }}
+{{ partial "switched-off.html" . }}
+{{ else }}
 <article class="entry accent-{{ $entry.Params.accent | default "ink" }}">
   <header class="entry-head">
     <div class="wrap">
@@ -30,4 +33,5 @@
     </div>
   </div>
 </article>
+{{ end }}
 {{ end }}

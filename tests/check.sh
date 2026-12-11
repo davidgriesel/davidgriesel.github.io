@@ -2,6 +2,9 @@
 # Build checks. Run from anywhere: tests/check.sh
 # Each check builds the site (or a throwaway copy of it) and expects a result.
 set -u
+# The projects and case studies are switched on for every check, whatever the site setting is;
+# the checks of that switch turn it off on their own command line.
+export HUGO_PARAMS_SHOWPROJECTSANDCASESTUDIES=true
 root="$(cd "$(dirname "$0")/.." && pwd)"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
@@ -173,6 +176,26 @@ grep -q "All projects" "$site/tools/python/index.html" && ok "a tag page links b
 grep -q 'data-chips="true"' "$site/projects/index.html" && grep -q 'data-clear=' "$site/projects/index.html" && grep -q 'data-clear=' "$site/case-studies/index.html" && ok "both filter rows can say what is shown and clear it" || bad "both filter rows can say what is shown and clear it"
 grep -q 'href="/tools-and-skills/"' "$site/index.html" && ok "the header link appears when switched on" || bad "the header link appears when switched on"
 grep -q 'http-equiv="\?refresh' "$site/tools-and-skills/index.html" && bad "the Tools & Skills page does not redirect when switched on" || ok "the Tools & Skills page does not redirect when switched on"
+
+echo "The projects and case studies switch"
+d="$(copy_site work-off)"
+if (cd "$d" && HUGO_PARAMS_SHOWPROJECTSANDCASESTUDIES=false HUGO_PARAMS_SHOWTOOLSANDSKILLS=false hugo --environment test -D --destination "$d/out" >/dev/null 2>&1); then
+  o="$d/out"
+  if grep -Eq 'href="?/(projects|case-studies)/' "$o/index.html" "$o/about/index.html" "$o/404.html"; then bad "no page links to projects or case studies when switched off"; else ok "no page links to projects or case studies when switched off"; fi
+  grep -q 'style="grid-column: 3"><a href="/about/"' "$o/index.html" && ok "the one menu item stays on the right, above the profile links" || bad "the one menu item stays on the right, above the profile links"
+  grep -q "Work so far" "$o/index.html" && ok "the home page shows the work-so-far band" || bad "the home page shows the work-so-far band"
+  if grep -q "Read the project\|Sample case study" "$o/index.html"; then bad "the home page shows no project or case study"; else ok "the home page shows no project or case study"; fi
+  off_ok=1
+  for f in projects/index.html projects/sample-entry/index.html case-studies/index.html case-studies/sample-entry/index.html tools/index.html tools/python/index.html tools-and-skills/index.html; do
+    { grep -q 'http-equiv="\?refresh" content="\?0; url=/"' "$o/$f" && ! grep -q '<article' "$o/$f"; } || { off_ok=0; echo "       $f"; }
+  done
+  [ "$off_ok" -eq 1 ] && ok "project, case study and tag pages send a visitor home and show no content" || bad "project, case study and tag pages send a visitor home and show no content"
+  if grep -Eq '/(projects|case-studies|tools|skills)/' "$o/sitemap.xml"; then bad "the switched-off pages are not in the sitemap"; else ok "the switched-off pages are not in the sitemap"; fi
+  if grep -q "Tools and skills" "$o/about/index.html"; then bad "the about page lists no tools or skills"; else ok "the about page lists no tools or skills"; fi
+  if find "$o/projects" "$o/case-studies" -name '*.png' -o -name '*.webp' | grep -q .; then bad "no entry image is copied into the site"; else ok "no entry image is copied into the site"; fi
+else bad "build with the projects and case studies switched off succeeds"; fi
+d="$(copy_site work-off-tools-on)"
+HUGO_PARAMS_SHOWPROJECTSANDCASESTUDIES=false HUGO_PARAMS_SHOWTOOLSANDSKILLS=true expect_fail "the build stops when Tools & Skills is on without the projects" "$d" 'showToolsAndSkills is on but showProjectsAndCaseStudies is off'
 
 echo "Drafts stay out of a production build"
 d="$(copy_site prod)"

@@ -1,0 +1,5 @@
+{{- /* Returns true for a page that a switch in hugo.toml has turned off: every project, case study and tag page while showProjectsAndCaseStudies is off, and the Tools & Skills page and the tag index pages while showToolsAndSkills is off. Such a page shows a short notice and sends the visitor on (head.html). */ -}}
+{{- $off := false -}}
+{{- if and (not site.Params.showProjectsAndCaseStudies) (or (in (slice "projects" "case-studies" "tools" "skills") .Section) (eq .Layout "toolsskills")) }}{{ $off = true }}{{ end -}}
+{{- if and (not site.Params.showToolsAndSkills) (or (eq .Layout "toolsskills") (eq .Kind "taxonomy")) }}{{ $off = true }}{{ end -}}
+{{- return $off -}}

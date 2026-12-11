@@ -1,6 +1,9 @@
 {{ define "main" }}
 {{ $p := . }}
 {{ partial "validate-entry.html" $p }}
+{{ if partial "is-off.html" . }}
+{{ partial "switched-off.html" . }}
+{{ else }}
 {{ $acc := .Params.accent | default "ink" }}
 <article class="entry accent-{{ $acc }}">
   <header class="entry-head">
@@ -38,4 +41,5 @@
     </div>
   </div>
 </article>
+{{ end }}
 {{ end }}

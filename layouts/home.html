@@ -1,6 +1,12 @@
 {{ define "main" }}
-{{ $projects := (where site.RegularPages "Section" "projects").ByDate.Reverse }}
-{{ $featured := where (where site.RegularPages "Section" "case-studies") "Params.featured" true }}
+{{ if and site.Params.showToolsAndSkills (not site.Params.showProjectsAndCaseStudies) }}{{ errorf "showToolsAndSkills is on but showProjectsAndCaseStudies is off (hugo.toml). The tools and skills pages list projects, so switch both on, or switch showToolsAndSkills off." }}{{ end }}
+{{/* With the projects and case studies switched off, the page shows the "Work so far" band and no case studies. */}}
+{{ $projects := slice }}
+{{ $featured := slice }}
+{{ if site.Params.showProjectsAndCaseStudies }}
+  {{ $projects = (where site.RegularPages "Section" "projects").ByDate.Reverse }}
+  {{ $featured = where (where site.RegularPages "Section" "case-studies") "Params.featured" true }}
+{{ end }}
 {{ $prov := partial "provider.html" . }}
 <section class="hero">
   <div class="wrap">

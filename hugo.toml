@@ -29,6 +29,12 @@ enableRobotsTXT = true
   # chips still work: a project's chips filter the Projects list (with the switch on, they open
   # the page for that tag), and a case study's chips always filter the Case studies list.
   showToolsAndSkills = false
+  # One switch for the projects and case studies. When off, the header shows neither link, the
+  # home page shows the "Work so far" band in place of the project and case study bands, the about
+  # page lists no tools or skills, and every project, case study and tag page sends a visitor to
+  # the home page and is left out of the sitemap. The content checks still run. Tools & Skills
+  # needs this switch on, because its pages list projects: the build stops if only that one is on.
+  showProjectsAndCaseStudies = false
   [params.profiles]
     linkedin = 'https://www.linkedin.com/in/davidgriesel'
     tableau = 'https://public.tableau.com/app/profile/david.griesel/vizzes'

@@ -1,7 +1,7 @@
-{{- /* A band with the tools and skills that at least one published project uses: tools on the first row, skills on the second. Nothing is written when there are none, so no skill or tool is listed without a project behind it. */ -}}
+{{- /* A band with the tools and skills that at least one published project uses: tools on the first row, skills on the second. Nothing is written when there are none, or while the projects and case studies are switched off, so no skill or tool is listed without a project behind it. */ -}}
 {{- $tools := site.Taxonomies.tools.Alphabetical -}}
 {{- $skills := site.Taxonomies.skills.Alphabetical -}}
-{{- if or $tools $skills }}
+{{- if and site.Params.showProjectsAndCaseStudies (or $tools $skills) }}
 <section class="band about-tags">
   <div class="wrap">
     <h2>{{ i18n "aboutSkillsTools" }}</h2>

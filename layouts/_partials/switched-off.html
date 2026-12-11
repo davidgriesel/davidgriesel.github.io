@@ -1,0 +1,2 @@
+{{- /* The notice on a page a switch has turned off (is-off.html). It points to Projects, or to the home page while the projects and case studies are off. */ -}}
+<div class="wrap prose page-body"><p>{{ i18n "pageSwitchedOff" }} {{ if site.Params.showProjectsAndCaseStudies }}<a href="{{ "/projects/" | relLangURL }}">{{ i18n "navProjects" }}</a>{{ else }}<a href="{{ "/" | relLangURL }}">{{ site.Title }}</a>{{ end }}</p></div>

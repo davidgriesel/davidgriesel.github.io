@@ -2,6 +2,6 @@
 <div class="wrap prose">
   <h1>{{ i18n "pageNotFound" }}</h1>
   <p>{{ i18n "pageNotFoundText" }}</p>
-  <p><a href="{{ "/" | relLangURL }}">{{ site.Title }}</a> · <a href="{{ "/projects/" | relLangURL }}">{{ i18n "navProjects" }}</a></p>
+  <p><a href="{{ "/" | relLangURL }}">{{ site.Title }}</a>{{ if site.Params.showProjectsAndCaseStudies }} · <a href="{{ "/projects/" | relLangURL }}">{{ i18n "navProjects" }}</a>{{ end }}</p>
 </div>
 {{ end }}
