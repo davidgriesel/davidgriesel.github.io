@@ -70,7 +70,7 @@ The build stops if the project does not exist. The project's card gets a "Case s
 `showProjectsAndCaseStudies` in `hugo.toml` (under `[params]`) switches the projects and case studies on or off, for a time when there is nothing to show yet. Off:
 
 - the header has no Projects or Case studies link, and its remaining links move to the right, above the profile links;
-- the home page shows the "Work so far" band, with the profile links, in place of the project bands and the featured case studies;
+- the home page has no project bands, no "Work so far" band and no featured case studies; the introduction says where the code and dashboards are (with the switch on and no projects yet, the "Work so far" band takes the bands' place);
 - the about page lists no tools or skills;
 - every project, case study and tag page shows a short notice and sends a visitor to the home page; these pages are kept out of search engines and the sitemap, and their images are not copied into the site.
 

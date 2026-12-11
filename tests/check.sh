@@ -136,6 +136,7 @@ d="$(copy_site no-drafts)"
 rm -rf "$d"/content/projects/project-* "$d"/content/case-studies/case-study-*
 if (cd "$d" && hugo --environment test --destination "$d/out" >/dev/null 2>&1); then
   grep -q "Tools and skills" "$d/out/about/index.html" && bad "no list appears when no project is published" || ok "no list appears when no project is published"
+  grep -q "Work so far" "$d/out/index.html" && ok "with no project published, the home page shows the work-so-far band" || bad "with no project published, the home page shows the work-so-far band"
 else bad "build without drafts succeeds"; fi
 
 echo "Navigation and tag links"
@@ -183,8 +184,7 @@ if (cd "$d" && HUGO_PARAMS_SHOWPROJECTSANDCASESTUDIES=false HUGO_PARAMS_SHOWTOOL
   o="$d/out"
   if grep -Eq 'href="?/(projects|case-studies)/' "$o/index.html" "$o/about/index.html" "$o/404.html"; then bad "no page links to projects or case studies when switched off"; else ok "no page links to projects or case studies when switched off"; fi
   grep -q 'style="grid-column: 3"><a href="/about/"' "$o/index.html" && ok "the one menu item stays on the right, above the profile links" || bad "the one menu item stays on the right, above the profile links"
-  grep -q "Work so far" "$o/index.html" && ok "the home page shows the work-so-far band" || bad "the home page shows the work-so-far band"
-  if grep -q "Read the project\|Sample case study" "$o/index.html"; then bad "the home page shows no project or case study"; else ok "the home page shows no project or case study"; fi
+  if grep -q "Work so far\|Read the project\|Sample case study" "$o/index.html"; then bad "the home page shows no project band, work-so-far band or case study"; else ok "the home page shows no project band, work-so-far band or case study"; fi
   off_ok=1
   for f in projects/index.html projects/sample-entry/index.html case-studies/index.html case-studies/sample-entry/index.html tools/index.html tools/python/index.html tools-and-skills/index.html; do
     { grep -q 'http-equiv="\?refresh" content="\?0; url=/"' "$o/$f" && ! grep -q '<article' "$o/$f"; } || { off_ok=0; echo "       $f"; }

@@ -111,6 +111,7 @@ h3 { font-size: 1.3rem; font-weight: 700; }
 /* The page frame (header, footer, About band) is the beige; the content area is a lighter cream. The last three blocks differ in tone, not in rules: Case studies band in the header colour, About band in the content cream, darker cream Get-in-touch band, then the near-white footer. */
 main { background: var(--page); flex: 1 0 auto; }
 .band.plain.about-band { background: var(--page); }
+.band.plain.about-band.after-hero { background: var(--head); }
 .contact-band { background: #e2dac2; color: var(--ink); border-top: 0; }
 .contact-grid { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0; }

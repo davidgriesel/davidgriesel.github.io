@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{ if and site.Params.showToolsAndSkills (not site.Params.showProjectsAndCaseStudies) }}{{ errorf "showToolsAndSkills is on but showProjectsAndCaseStudies is off (hugo.toml). The tools and skills pages list projects, so switch both on, or switch showToolsAndSkills off." }}{{ end }}
-{{/* With the projects and case studies switched off, the page shows the "Work so far" band and no case studies. */}}
+{{/* With the projects and case studies switched off, the page has no project bands, no "Work so far" band and no case studies: the introduction says where the code and dashboards are. With the switch on and no projects yet, the "Work so far" band takes the bands' place. */}}
 {{ $projects := slice }}
 {{ $featured := slice }}
 {{ if site.Params.showProjectsAndCaseStudies }}
@@ -15,6 +15,7 @@
   </div>
 </section>
 
+{{ if site.Params.showProjectsAndCaseStudies }}
 {{ range $i, $p := first 3 $projects }}
   {{ partial "band.html" (dict "page" $p "n" (add $i 1) "flip" (eq (mod $i 2) 1)) }}
 {{ else }}
@@ -25,6 +26,7 @@
       {{ partial "profiles.html" (dict "class" "profiles hero-links" "label" "findMe") }}
     </div>
   </section>
+{{ end }}
 {{ end }}
 
 
@@ -39,7 +41,8 @@
 </section>
 {{ end }}
 
-<section class="band plain about-band">
+{{/* While the projects and case studies are off, the about band follows the cream hero directly, so it takes the beige background to stay a separate band. */}}
+<section class="band plain about-band{{ if not site.Params.showProjectsAndCaseStudies }} after-hero{{ end }}">
   <div class="wrap about-grid">
     <h2>{{ i18n "aboutBand" }}</h2>
     <div>
